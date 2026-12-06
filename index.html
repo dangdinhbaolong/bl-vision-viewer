@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#080c11" />
+    <meta name="description" content="BL Vision live camera viewer" />
+    <title>BL Vision</title>
+    <script type="module" crossorigin src="./assets/index-BLpAwC5z.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cq2Be5dU.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="BL Vision home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span class="brand-copy"><small>SECURE VIEW</small><strong>BL Vision</strong></span>
+        </a>
+        <div class="header-meta">
+          <span class="camera-name" id="camera-name">BL Vision Camera</span>
+          <span class="connection-pill" id="connection-pill" data-state="waiting"><i></i><span id="connection-label">Chưa kết nối</span></span>
+        </div>
+      </header>
+
+      <section class="viewer-layout" aria-label="Camera viewer">
+        <div class="video-column">
+          <div class="video-frame" id="video-frame" data-state="waiting">
+            <video id="camera-video" autoplay playsinline controls muted aria-label="Camera live video"></video>
+            <audio id="remote-audio" autoplay playsinline hidden></audio>
+            <div class="video-overlay" id="video-overlay" aria-live="polite">
+              <div class="state-card" id="state-card">
+                <div class="state-icon" id="state-icon" aria-hidden="true">?</div>
+                <div class="spinner" id="loading-spinner" hidden></div>
+                <h1 id="state-title">Đang chờ camera</h1>
+                <p id="state-message">Viewer đã sẵn sàng. Chưa cấu hình signaling để kết nối camera.</p>
+                <button class="button button-primary" id="overlay-reconnect" type="button" hidden>Thử kết nối lại</button>
+              </div>
+            </div>
+            <div class="live-chip" id="live-chip" hidden><i></i> LIVE</div>
+            <button class="fullscreen-button icon-button" id="fullscreen-button" type="button" aria-label="Toàn màn hình" title="Toàn màn hình">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3" /></svg>
+            </button>
+          </div>
+
+          <div class="video-caption">
+            <div><span class="eyebrow">TRẠNG THÁI CAMERA</span><p id="camera-status-text">Chưa nhận video từ camera</p></div>
+            <span class="privacy-note"><span class="privacy-dot"></span> Kết nối trực tiếp khi được cấu hình</span>
+          </div>
+        </div>
+
+        <aside class="control-column" aria-label="Viewer controls">
+          <section class="control-card audio-card">
+            <div class="card-heading"><div><span class="eyebrow">ÂM THANH</span><h2>Điều khiển âm thanh</h2></div><span class="audio-indicator" id="audio-indicator" data-state="off"><i></i><span id="audio-status">Chưa kết nối</span></span></div>
+
+            <button class="control-row" id="speaker-button" type="button" aria-pressed="false">
+              <span class="control-icon speaker-icon" aria-hidden="true">?</span>
+              <span class="control-text"><strong>Loa camera</strong><small id="speaker-description">Chạm để bật âm thanh</small></span>
+              <span class="toggle" aria-hidden="true"><i></i></span>
+            </button>
+            <button class="control-row" id="microphone-button" type="button" aria-pressed="false" disabled>
+              <span class="control-icon mic-icon" aria-hidden="true">?</span>
+              <span class="control-text"><strong>Microphone</strong><small id="microphone-description">Chỉ xin quyền sau khi bật</small></span>
+              <span class="toggle" aria-hidden="true"><i></i></span>
+            </button>
+            <div class="talk-area">
+              <button class="talk-button" id="talk-button" type="button" disabled>
+                <span aria-hidden="true">?</span><span id="talk-label">Đàm thoại hai chiều</span>
+              </button>
+              <p>Microphone chỉ được yêu cầu sau thao tác của bạn. Tính năng đàm thoại cần kết nối WebRTC.</p>
+            </div>
+          </section>
+
+          <section class="control-card connection-card">
+            <div class="card-heading"><div><span class="eyebrow">KẾT NỐI</span><h2>Thông tin phiên</h2></div><span class="signal-icon" aria-hidden="true">?</span></div>
+            <div class="detail-row"><span>Camera</span><strong id="detail-camera-name">Phone Camera</strong></div>
+            <div class="detail-row"><span>Video</span><strong id="video-status">Đang chờ</strong></div>
+            <div class="detail-row"><span>Microphone</span><strong id="mic-status-detail">Chưa được cấp quyền</strong></div>
+            <button class="reconnect-button" id="reconnect-button" type="button"><span aria-hidden="true">?</span> Kết nối lại</button>
+          </section>
+
+          <p class="compatibility-note"><span aria-hidden="true">?</span> Safari và Chrome cần HTTPS để truy cập microphone. Không có TURN relay nên một số mạng có thể không kết nối được.</p>
+        </aside>
+      </section>
+
+      <footer class="footer"><span>BL VISION</span><span id="footer-status">Viewer chưa được nối với signaling.</span></footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
